@@ -1,0 +1,5 @@
+Q1 Execution time vs file size
+Yes, I executed the file and saw that the trend line does make sense. This is because the execution time grows linear with the file size since the total time roughly equals the fixed overhead per request. I saw that small files vary a bit more due to the startup costs dominating at that scale. Whereas, larger sizes line would shift faster because fewer chunks are needed. Therefore, the overall trend matches the expectations I had. 
+
+Q2 Bottleneck in time to execute
+The main bottleneck is the overhead that sends a bunch of small chunks through the named pipe because each chunk needs extra system calls and context switches. So once you use a larger buffer so there are fewer chunks, the limit is the disk’s read and write speed.
