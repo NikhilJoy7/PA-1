@@ -1,0 +1,19 @@
+# build artifacts
+server
+client
+*.o
+*.out
+*.exe
+*.tst
+fifo*
+data*_*
+received/*
+BIMDC/test_*.bin
+
+# OS/editor
+.DS_Store
+.vscode/
+.idea/
+
+# bench data
+transfer_times.csv
